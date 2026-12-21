@@ -62,7 +62,7 @@ export function createApplication({
     } catch (error) {
       metrics.rate_limit_redis_errors_total += 1;
       log({ event: 'redis_limit_unavailable', errorType: error.name });
-      return json(response, 200, { orders: [] });
+      return json(response, 503, { error: 'rate_limit_unavailable' });
     }
 
     if (!quota.allowed) {
